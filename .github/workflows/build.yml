@@ -27,9 +27,15 @@ jobs:
       - name: Build APK
         run: |
           flutter pub get
-          flutter build apk --release
+         flutter build apk --debug
 
       - uses: actions/upload-artifact@v4
         with:
           name: bin-awad-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+                  path: build/app/outputs/flutter-apk/app-debug.apk
+                - name: Publish APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Bin Awad
+          files: build/app/outputs/flutter-apk/app-debug.apk
